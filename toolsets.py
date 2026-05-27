@@ -31,6 +31,8 @@ from typing import List, Dict, Any, Set, Optional
 _HERMES_CORE_TOOLS = [
     # Web
     "web_search", "web_extract",
+    # URL reputation gate (gated on GOOGLE_SAFE_BROWSING_KEY via check_fn)
+    "url_reputation",
     # Terminal + process management
     "terminal", "process",
     # File manipulation
@@ -100,6 +102,17 @@ TOOLSETS = {
         "includes": []
     },
     
+    "security": {
+        "description": (
+            "URL reputation checks via Google Safe Browsing (malware / "
+            "phishing / unwanted software). Complements the built-in SSRF "
+            "guard in url_safety.py. Active when GOOGLE_SAFE_BROWSING_KEY "
+            "is configured."
+        ),
+        "tools": ["url_reputation"],
+        "includes": []
+    },
+
     "vision": {
         "description": "Image analysis and vision tools",
         "tools": ["vision_analyze"],
